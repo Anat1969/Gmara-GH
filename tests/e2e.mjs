@@ -1,4 +1,4 @@
-// בדיקה בדפדפן מול dist: שמירה, מכשיר שני, פרטיות, נפילת ענן, הקלטה ונייד
+// בדיקה בדפדפן מול dist: שמירה, מכשיר שני, פרטיות, נלמד, נפילת ענן וחיבור מחדש, הקלטה ונייד
 import { createRequire } from 'node:module';
 import { mkdirSync } from 'node:fs';
 import assert from 'node:assert/strict';
@@ -26,9 +26,16 @@ try {
   await a.reload(); await a.click('#jr'); await a.waitForFunction(() => /מהטלפון/.test(document.getElementById('jl').textContent));
   if (SHOT) await a.screenshot({ path: SHOT + '/journal.png' });
 
-  s.state.down = true; const d = await device(); await d.goto(s.url + DAY); await d.fill('#note', 'בלי ענן'); await d.waitForFunction(() => /בדפדפן/.test(document.getElementById('st').textContent));
-  s.state.down = false; await d.reload(); await saved(d); assert.equal(await d.inputValue('#note'), 'בלי ענן');
+  // "נלמד" ביום אחר מהיום: מסומן במכשיר אחד, מופיע בשני, וביטול עובר חזרה
+  const pressed = (p, v) => p.waitForFunction(v => document.getElementById('dn')?.getAttribute('aria-pressed') == v, v), F = '#d-2027-01-20';
+  const sent = p => p.waitForResponse(r => r.url().endsWith('/api/journal') && r.request().method() == 'POST' && r.ok());
+  for (const [x, y, v] of [[a, c, 'true'], [c, a, 'false']]) { await x.goto(s.url + F); await x.reload(); await x.waitForTimeout(300); await Promise.all([sent(x), x.click('#dn')]); await pressed(x, v); await y.goto(s.url + F); await y.reload(); await pressed(y, v); }
+  assert.equal(await a.evaluate(() => DAYS.length), 31);
+
+  s.state.down = true; const d = await device(); await d.clock.install(); await d.goto(s.url + DAY); await d.fill('#note', 'בלי ענן'); await d.waitForFunction(() => /בדפדפן/.test(document.getElementById('st').textContent));
+  s.state.down = false; await d.clock.fastForward(21000); await d.waitForTimeout(300); await d.clock.fastForward(5000); await saved(d); // חיבור מחדש בלי רענון
+  await d.reload(); await saved(d); assert.equal(await d.inputValue('#note'), 'בלי ענן');
   assert.equal(await a.locator('textarea').count(), await a.locator('.voice-btn').count(), 'הקלטה ליד כל שדה');
   for (const p of [a, c, d]) assert.deepEqual(p.errs, []);
-  console.log('עבר: שמירה, רענון, מכשיר שני, איחוד יומנים, פרטיות, נפילת ענן, הקלטה, נייד');
+  console.log('עבר: שמירה, רענון, מכשיר שני, איחוד יומנים, פרטיות, נלמד, נפילת ענן וחיבור מחדש, הקלטה, נייד');
 } finally { await b.close(); s.close(); }
