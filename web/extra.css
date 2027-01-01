@@ -1,0 +1,14 @@
+/* תוספות של הגרסה בריפו: הקלטה, מכשיר נוסף, מספר גרסה */
+.voice:has(.voice-btn){display:flex;align-items:center;gap:.6rem;margin-top:.35rem}
+.voice-btn{display:inline-flex;align-items:center;gap:.45rem;font-size:.95rem;min-height:40px;padding:.3rem .8rem}
+.voice-dot{width:.6rem;height:.6rem;border-radius:50%;background:#b3261e}
+.voice-btn[aria-pressed=true]{background:#b3261e;color:#fff}.voice-btn[aria-pressed=true] .voice-dot{background:#fff}
+.voice-note{font-size:.9rem;color:var(--graph)}
+.hole .voice:has(.voice-btn){justify-content:center}
+#dev{border-top:1px solid var(--mist);margin-top:1.5rem;padding-top:1rem;display:grid;gap:.6rem}
+#dev h3{font-size:1.35rem;font-weight:400}
+#dev div,#dev form{display:flex;flex-wrap:wrap;gap:.6rem}
+#dev input{font:300 1rem Assistant,Arial,sans-serif;min-height:44px;padding:.4rem .8rem;border:0;border-bottom:2px solid var(--stone);background:var(--chalk);width:15rem;max-width:100%}
+footer::after{content:" גרסה " attr(data-v);white-space:nowrap}
+/* ההקלטה ומצב השמירה בשורה אחת, כדי שהדף יישאר בגודל המסך */
+.n{display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:.8rem}.n textarea{grid-column:1/-1}.n .by{margin:0}.n .voice:has(.voice-btn){max-width:24rem}
