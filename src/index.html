@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>דף גמרא</title>
-<meta name="claude:search" content="A five-minute daily Talmud study page in Hebrew, following the Daf Yomi. One short passage sits in the centre like a Talmud page; tapping a sentence changes the voices around it: an explanation, a view from the city and a question to answer in writing. Tapping a sage's name opens a short portrait with a sourced quote. A weekly midrash moment puts the writing box inside a gap in a verse. Seven days to browse and a journal of what was written. White, grey, burgundy, right to left.">
+<meta name="claude:search" content="A ten-minute daily Talmud study page in Hebrew, following the Daf Yomi. One short passage sits in the centre like a Talmud page; tapping a sentence changes the voices around it: an explanation, a view from the city and a question to answer in writing. Tapping a sage's name opens a short portrait with a sourced quote. A weekly midrash moment puts the writing box inside a gap in a verse. Five steps lead through context, Mishnah, Gemara, the speakers and a question. All of January 2027 can be browsed freely, marked as learned on any day, and regrouped by page, life question, person or way of thinking. A journal keeps what was written. White, grey, burgundy, right to left.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;600&family=Frank+Ruhl+Libre:wght@400;500&family=IBM+Plex+Sans+Hebrew:wght@300;400;500;600&display=swap">
 <style>
@@ -42,6 +42,7 @@ main{width:100%;max-width:2100px;margin:auto;height:100%}
 .t{grid-area:t;text-align:center}
 .t h2{font-size:clamp(1.8rem,2.7vw,3.2rem)}
 .t p{color:var(--graph);margin-top:.25rem}
+#who[hidden],#ctx[hidden]{display:none!important}
 #who{display:flex;flex-wrap:wrap;gap:.3rem .5rem;justify-content:center;align-items:center;margin-top:.45rem;font-size:1rem;color:var(--graph)}
 #who button,.rel button{font-weight:400;padding:.3rem .8rem}
 #who button[aria-pressed=true]{background:var(--char);color:#fff}
@@ -88,6 +89,42 @@ main{width:100%;max-width:2100px;margin:auto;height:100%}
 .fin{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem 2.4vw;text-align:start;align-items:start;border-top:1px solid var(--mist);padding-top:.8rem;font-size:1.2rem}
 .fin h3{font-size:1.35rem;font-weight:400}
 #gap.open .verse{font-size:clamp(1.4rem,1.8vw,2.2rem)}#gap.open .hole textarea{font-size:1.5rem}#gap.open .hole{padding:.2rem 1rem}#gap.open .hole label{font-size:1rem}
+/* חמישה צעדים, עשר דקות */
+#steps{display:flex;gap:.4rem;justify-content:center;align-items:center;flex:1 0 100%;margin-top:.35rem}
+#steps button{min-height:38px;padding:.25rem .85rem;font-weight:400;font-size:1rem;white-space:nowrap}
+#steps small{font-size:.84rem;color:var(--stone);margin-inline-start:.4rem}
+#steps button[aria-pressed=true]{background:var(--char);color:#fff}#steps button[aria-pressed=true] small{color:#fff}
+#steps #dn{color:#fff;background:var(--act);font-weight:500;margin-inline-start:1.2rem}#steps #dn[aria-pressed=true]{color:var(--act);background:var(--chalk)}
+#dn svg,#days svg{width:1em;height:1em;stroke-width:2.6;vertical-align:-.12em;margin-inline-end:.3rem}
+#days svg{color:var(--act);margin:0 0 0 .25rem}
+.one{display:grid;gap:.7em;text-wrap:balance}
+.one .path{display:flex;flex-wrap:wrap;gap:.2rem .7rem;justify-content:center;font:400 1.1rem/1.4 "IBM Plex Sans Hebrew",Arial,sans-serif;color:var(--graph)}
+.one .path span+span::before{content:"";display:inline-block;width:.45em;height:.45em;border:solid var(--stone);border-width:0 0 1.5px 1.5px;transform:rotate(45deg);margin-inline-end:.7rem;vertical-align:.12em}
+.one .sm{font:300 1.15rem/1.45 Assistant,Arial,sans-serif;color:var(--graph)}
+.bar{display:grid;gap:.3rem;font:300 1rem/1.3 Assistant,Arial,sans-serif;color:var(--graph)}
+.bar i{display:block;height:8px;background:var(--mist);position:relative}.bar i::after{content:"";position:absolute;inset-block:-4px;inset-inline-start:var(--x);width:8px;background:var(--act)}
+.bar div{display:flex;justify-content:space-between}.bar b{font-weight:600;color:var(--ink);justify-self:start;position:relative;inset-inline-start:clamp(3rem,var(--x),100% - 3rem);transform:translateX(50%)}
+/* החודש: ארבעה מפתחות לאותם ימים */
+#mon{height:100%;padding:.7rem 2.2vw;display:grid;grid-template-rows:auto auto 1fr auto;gap:.6rem}
+#mon[hidden]{display:none}
+.mh{display:flex;flex-wrap:wrap;gap:.3rem 1.6rem;align-items:baseline;justify-content:space-between}
+.mh h2{font-size:clamp(1.6rem,2.3vw,2.8rem)}
+.keys{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}.keys span{color:var(--graph)}
+.keys button{min-height:40px;font-weight:400}.keys button[aria-pressed=true]{background:var(--char);color:#fff}
+.keys .r{margin-inline-start:auto;color:var(--act)}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);grid-template-rows:auto;grid-auto-rows:1fr;gap:.35rem}
+.cal>i{font-style:normal;font-size:.9rem;color:var(--stone);text-align:center}
+.cell{display:grid;grid-template-columns:auto 1fr;align-content:center;align-items:baseline;gap:0 .5rem;text-align:start;font-weight:400;padding:.25rem .55rem;min-height:0;background:#fff;line-height:1.2}
+.cell b{font-size:1.25rem;font-weight:400}.cell small{font-size:.84rem;color:var(--stone)}.cell em{grid-column:1/-1;font:400 .93rem/1.2 Assistant,Arial,sans-serif}
+.cell.done{background:var(--chalk)}.cell svg{width:.95em;height:.95em;stroke-width:2.8;color:var(--act);vertical-align:-.1em;margin-inline-start:.3rem}
+.cell.now{outline:2px solid var(--act);outline-offset:-2px}
+.cols{display:grid;grid-template-columns:repeat(6,1fr);gap:0 1rem;align-content:start}
+.cols section{display:grid;gap:.35rem;align-content:start}.cols h3{font-size:1.15rem;font-weight:500;min-height:2.4em;display:grid;align-content:end}
+.cols p{font-size:.93rem;line-height:1.3;color:var(--graph)}.cols .cell{padding:.35rem .55rem;min-height:44px}
+.ppl{display:grid;grid-template-columns:repeat(4,1fr);gap:.3rem 2rem;align-content:space-evenly}
+.ppl div{display:flex;flex-wrap:wrap;gap:.3rem;align-items:center;border-top:1px solid var(--mist);padding-top:.25rem}.ppl span{flex:1 0 8rem;font-size:1.05rem}
+.ppl button{min-width:38px;min-height:34px;padding:.15rem .4rem;font-weight:400}.ppl button.done{color:var(--act)}
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:.3rem 2rem;border-top:1px solid var(--mist);padding-top:.5rem;font-size:1rem;line-height:1.35}
 #jour{padding:1.4rem 2.2vw;max-width:72rem;margin:auto}
 #jour h2{font-size:clamp(1.8rem,2.7vw,3.2rem);margin-bottom:1rem}
 #jour article{display:grid;grid-template-columns:11rem 1fr;gap:.2rem 2rem;padding:1rem 0;border-top:1px solid var(--mist)}
@@ -99,13 +136,18 @@ footer a{color:var(--ink)}
 
 @media(min-width:901px){.t{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:.2rem 1.6rem}.t h2{flex:1 0 100%}#ctx,#who{margin:0}#who button{min-height:36px}}
 @media(max-width:900px){#pb .say{font-size:1.35rem}#pa h3{font-size:1.6rem!important}
-header{flex-wrap:wrap;padding:.5rem 16px}header h1{flex:1}#days{order:3;flex:1 0 100%;justify-content:flex-start}
+header{flex-wrap:wrap;padding:.5rem 16px}header h1{flex:1 0 100%}.tools{flex:1;justify-content:space-between}#days{order:3;flex:1 0 100%;justify-content:flex-start}
 #daf{display:flex;flex-direction:column;gap:1.1rem;padding:1rem 16px;height:auto}
 .s{padding:.9rem;margin-inline:-4px}.t{order:1}.s{order:2}.va{order:3}.vb{order:4}.q{order:5}.n{order:6}.k{order:7}
 .q,.k{align-self:stretch}
 #txt{font-size:1.32rem;text-align:start}#txt>button{padding:.4em .5em;text-wrap:wrap}#txt .voice{font:300 1rem/1.5 Assistant,Arial,sans-serif;padding:.5rem .6rem .9rem}#txt .voice h3{font-size:1.2rem}.voice p,.k p{font-size:1.14rem}
 footer{padding-inline:16px}#jour{padding-inline:16px;width:100%}#gap{padding:1rem 16px;gap:1.3rem;height:auto}.fills,.fin{grid-template-columns:1fr;gap:1.3rem}.fills article{display:block}.fills article>*{margin-bottom:.35rem}.hole textarea{font-size:1.4rem}.verse{font-size:1.75rem}#jour article{grid-template-columns:1fr}
-}
+.t{position:static}#steps{display:grid;grid-template-columns:repeat(5,1fr);gap:.3rem;margin-top:.7rem}#steps button{display:grid;justify-items:center;padding:.3rem .1rem;min-height:48px;font-size:.92rem}#steps small{margin:0}#steps #dn{grid-column:1/-1;margin:.2rem 0 0;display:block;font-size:1.05rem}
+#who{margin-top:.8rem}.one{text-align:center}
+#mon{display:block;height:auto;padding:1rem 16px}#mon>*{margin-bottom:1rem}.cal{grid-template-columns:1fr;gap:.45rem}.cal>i,.cal>u{display:none}.cell{min-height:56px;padding:.5rem .8rem}.cell em{font-size:1.05rem}
+.cols{grid-template-columns:1fr;gap:1.4rem}.cols h3{min-height:0}.ppl{grid-template-columns:1fr}.ppl button{min-width:44px;min-height:44px}.how{grid-template-columns:1fr;gap:.8rem}.keys button{min-height:44px}.keys span{flex:1 0 100%}.keys .r{margin:0}}
+@media(min-width:901px) and (max-width:1100px){.cols{grid-template-columns:repeat(3,1fr)}.ppl{grid-template-columns:repeat(3,1fr)}#steps small{display:none}}
+@media(min-width:901px) and (max-height:800px){.cell em{font-size:.88rem;line-height:1.15}.how{font-size:.93rem}#steps button{min-height:36px}#daf{gap:.55rem 2.4vw;padding-block:.55rem}.cols section{gap:.25rem}.cols .cell{padding-block:.2rem;min-height:40px}.cols h3{min-height:2.2em;line-height:1.1}#mon{gap:.45rem;padding-block:.5rem}}
 </style>
 </head>
 <body>
@@ -115,15 +157,16 @@ footer{padding-inline:16px}#jour{padding-inline:16px;width:100%}#gap{padding:1re
 <div class="tools">
 <button class="sq" id="prev" aria-label="היום הקודם" title="היום הקודם"><svg viewBox="0 0 24 24"><path d="M9 4l8 8-8 8"/></svg></button>
 <button class="sq" id="next" aria-label="היום הבא" title="היום הבא"><svg viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8"/></svg></button>
+<button id="mo" aria-pressed="false">כל החודש</button>
 <button id="jr" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18H5zM9 3v18M12 8h4M12 12h4"/></svg><span>היומן</span></button>
 </div>
 </header>
 <main>
 <section id="daf">
-<div class="t"><h2 id="h"></h2><p id="ctx"></p><div id="who"></div></div>
+<div class="t"><h2 id="h"></h2><p id="ctx"></p><div id="who"></div><div id="steps" aria-label="עשר דקות בחמישה צעדים"></div></div>
 <div class="s"><div id="txt"></div></div>
-<div class="voice va"><h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5c4-1 7 0 9 2 2-2 5-3 9-2v14c-4-1-7 0-9 2-2-2-5-3-9-2zM12 7v14"/></svg>ביאור</h3><p id="va" aria-live="polite"></p></div>
-<div class="voice vb"><h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21V10h6v11M9 21V4h7v17M16 21v-9h5v9M2 21h20M12 8h1M12 12h1M12 16h1"/></svg>מבט מהעיר</h3><p id="vb"></p></div>
+<div class="voice va"><h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5c4-1 7 0 9 2 2-2 5-3 9-2v14c-4-1-7 0-9 2-2-2-5-3-9-2zM12 7v14"/></svg><span id="ha">ביאור</span></h3><p id="va" aria-live="polite"></p></div>
+<div class="voice vb"><h3><svg viewBox="0 0 24 24" aria-hidden="true"><path id="ib" d="M3 21V10h6v11M9 21V4h7v17M16 21v-9h5v9M2 21h20M12 8h1M12 12h1M12 16h1"/></svg><span id="hb">מבט מהעיר</span></h3><p id="vb"></p></div>
 <div class="voice va" id="pa" hidden aria-live="polite"></div>
 <div class="voice vb" id="pb" hidden></div>
 <div class="q"><label id="vq" for="note"></label></div>
@@ -137,10 +180,18 @@ footer{padding-inline:16px}#jour{padding-inline:16px;width:100%}#gap{padding:1re
 <p class="by" id="gst" role="status"></p>
 <div id="gall" hidden><div class="fills" id="gf"></div><div class="fin" id="gfin"></div></div>
 </section>
+<section id="mon" hidden>
+<div class="mh"><h2>הסדר קבוע, הדרך שלך חופשית</h2><p id="mc"></p></div>
+<div class="keys" id="ks"></div>
+<div id="mv"></div>
+<div class="how"><p><b>מי קובע את הסדר?</b> לוח הדף היומי: דף בכל יום, אותו דף בכל העולם. הוא לא מסודר לפי נושאים, ולכן נושא חוזר בהפתעה.</p><p><b>מי בוחר את הרגע?</b> אני, הבינה. מתוך הדף נבחר קטע קצר, שיש בו מתח אנושי ושאלה שאפשר לקחת ליום.</p><p><b>למה ארבעה מפתחות?</b> הם מסדרים מחדש את אותם ימים, כדי לראות קשר שהלוח מסתיר. השיוך הוא פרשנות שלי.</p></div>
+</section>
 <section id="jour" hidden><h2 id="jh"></h2><div id="jl"></div></section>
 </main>
 <footer id="ft"></footer>
 <script src="days.js"></script>
+<script src="month.js"></script>
+<script src="meta.js"></script>
 <script src="people.js"></script>
 <script src="gaps.js"></script>
 <script>
@@ -159,30 +210,58 @@ const today=iso(new Date());
 let cur=Math.max(0,DAYS.findIndex(d=>d.date==today));
 if(today>DAYS.at(-1).date)cur=DAYS.length-1;
 const h0=DAYS.findIndex(d=>'#d-'+d.date==location.hash);if(h0>=0)cur=h0;
-let jour=location.hash=='#journal';
+let jour=location.hash=='#journal',mon=location.hash=='#month',step=0,key='daf';
+const DK=s=>'done-'+s,done=s=>has(DK(s));
+const CK='<svg viewBox="0 0 24 24" aria-label="נלמד"><path d="M4 13l5 5L20 6"/></svg>';
 let gap=GAPS.find(g=>'#'+g.hash==location.hash)||null;
 
-const nav=()=>{$('days').innerHTML=DAYS.map((d,i)=>`<button data-i="${i}" class="${has(d.date)?'w':''}" aria-current="${!jour&&!gap&&i==cur}">${d.date==today?'היום':wd(d.date)}, ${dm(d.date)}<small>${d.daf}</small></button>`+GAPS.filter(g=>g.after==d.date).map(g=>`<button data-g="${g.hash}" class="${has(g.id)?'w':''}" aria-current="${!jour&&g==gap}">רגע של פער<small>${g.name}</small></button>`).join('')).join('');
-$('prev').disabled=!jour&&!gap&&cur==0;$('next').disabled=!jour&&cur==DAYS.length-1};
+const nav=()=>{const on=!jour&&!mon,a=Math.min(Math.max(0,cur-3),DAYS.length-7);$('days').innerHTML=DAYS.slice(a,a+7).map((d,j)=>`<button data-i="${a+j}" class="${has(d.date)?'w':''}" aria-current="${on&&!gap&&a+j==cur}"><span>${d.date==today?'היום':wd(d.date)}, ${dm(d.date)}${done(d.date)?CK:''}</span><small>${d.daf}</small></button>`+GAPS.filter(g=>g.after==d.date).map(g=>`<button data-g="${g.hash}" class="${has(g.id)?'w':''}" aria-current="${on&&g==gap}">רגע של פער<small>${g.name}</small></button>`).join('')).join('');
+$('prev').disabled=on&&!gap&&cur==0;$('next').disabled=on&&cur==DAYS.length-1;$('mo').setAttribute('aria-pressed',mon)};
+
+/* חמישה צעדים. הצעד קובע מה במרכז ומה משני הצדדים */
+const ST=[['הקשר',1],['משנה',2],['גמרא',4],['מי מדבר',1],['שאלה',2]];
+const steps=()=>{const d=DAYS[cur].date;$('steps').innerHTML=ST.map(([n,m],i)=>`<button data-s="${i}" aria-pressed="${i==step}">${n}<small>${m==1?'דקה':m+' דק\''}</small></button>`).join('')+`<button id="dn" aria-pressed="${done(d)}">${done(d)?CK+'נלמד':'סימון: נלמד'}</button>`};
+const IB=$('ib').getAttribute('d'),IW='M12 3a7 7 0 0 0-4 12.700V18h8v-2.300A7 7 0 0 0 12 3zM9 21h6';
+const heads=(a,b,p)=>{$('ha').textContent=a;$('hb').textContent=b;$('ib').setAttribute('d',p||IB)};
+const LAST={'תמורה':34,'כריתות':28};
+const body=()=>{const d=DAYS[cur],m=META[d.date],c=CH[m.ch];steps();$('daf').append(VA,VB,PA,PB);swap(false);$('who').hidden=$('ctx').hidden=step<2;
+if(step==0){const n=c.tr=='תמורה'?12+cur:cur-21;heads('איפה אנחנו','למה הרגע הזה',IW);
+$('txt').innerHTML=`<div class="one"><p class="path"><span>סדר קודשים</span><span>מסכת ${c.tr}</span><span>פרק ${c.p}, ${c.n}</span></p><p>${c.ask}</p><p class="sm">${TR[c.tr]}</p><div class="bar" style="--x:${(n-2)/(LAST[c.tr]-2)*97}%"><b>${d.daf}</b><i></i><div><span>תחילת המסכת</span><span>סוף המסכת</span></div></div></div>`;
+$('va').innerHTML=m.at;$('vb').innerHTML=m.why;place()}
+else if(step==1){heads('ביאור המשנה','מהמשנה לגמרא','M20 12H5M11 5l-7 7 7 7');$('txt').innerHTML=`<div class="one"><p>${m.m.t}</p><p class="sm">${lk(m.m.r,m.m.n)}</p></div>`;$('va').innerHTML=m.m.b;$('vb').innerHTML=m.m.g;place()}
+else{heads('ביאור','מבט מהעיר');$('txt').innerHTML=d.parts.map((p,i)=>`${p.gap?'... ':''}<button type="button" data-i="${i}">${p.t.replace(/\[(\w+)\|([^\]]+)\]/g,'<span class="who" data-p="$1">$2</span>')}</button>`).join(' ');pick(d.start)}};
+const goStep=i=>{step=i;body();if(i==3)person(WHO[DAYS[cur].date][0]);fit();if(i==4){$('note').focus();if(innerWidth<=900)$('vq').scrollIntoView({block:'center'})}};
+
+/* החודש */
+const KEYS=[['daf','הדף'],['life','שאלה מהחיים'],['man','אדם'],['move','מהלך חשיבה']];
+const cell=(d,i)=>`<button class="cell ${done(d.date)?'done':''} ${d.date==today?'now':''}" data-i="${i}"><b>${+d.date.slice(8)}</b><small>${d.daf}${done(d.date)?CK:''}</small><em>${d.h}</em></button>`;
+const month=()=>{const n=DAYS.filter(d=>done(d.date)).length,nx=DAYS.findIndex(d=>!done(d.date));
+$('mc').textContent=n?`${MON.h}: ${n==1?'יום אחד נלמד':n+' ימים נלמדו'} מתוך ${DAYS.length}`:`${MON.h}: ${DAYS.length} ימים, אפשר להתחיל מכל אחד`;
+$('ks').innerHTML='<span>לסדר את הימים לפי:</span>'+KEYS.map(([k,t])=>`<button data-k="${k}" aria-pressed="${k==key}">${t}</button>`).join('')+(nx>=0?`<button class="r" data-i="${nx}">${n?'היום הראשון שעוד לא נלמד':'להתחיל מהיום הראשון'}</button>`:'');
+const v=$('mv');v.className=key=='daf'?'cal':key=='man'?'ppl':'cols';
+if(key=='daf')v.innerHTML=['ראשון','שני','שלישי','רביעי','חמישי','שישי','שבת'].map(x=>`<i>${x}</i>`).join('')+'<u></u>'.repeat(dt(DAYS[0].date).getDay())+DAYS.map(cell).join('');
+else if(key=='man')v.innerHTML=Object.entries(PEOPLE).map(([k,p])=>[{...p,k},DAYS.map((d,i)=>WHO[d.date].includes(k)?i:-1).filter(i=>i>=0)]).filter(x=>x[1].length).sort((a,b)=>a[0].era-b[0].era||b[1].length-a[1].length).map(([p,l])=>`<div><span>${p.n}</span>${l.map(i=>`<button data-i="${i}" data-w="${p.k}" class="${done(DAYS[i].date)?'done':''}" aria-label="${p.n}, ${dm(DAYS[i].date)}">${i+1}</button>`).join('')}</div>`).join('');
+else v.innerHTML=(key=='life'?LIFE:MOVE).map(([k,t,x])=>`<section><h3>${t}</h3>${x?`<p>${x}</p>`:''}${DAYS.map((d,i)=>META[d.date][key=='life'?'l':'v']==k?cell(d,i):'').join('')}</section>`).join('');
+$('ft').innerHTML='המספר הוא היום בחודש. סימון "נלמד" נשמר יחד עם התשובות, ואפשר לבטל אותו בכל רגע.'};
 
 const VA=document.querySelector('.va'),VB=document.querySelector('.vb');
 const PA=$('pa'),PB=$('pb'),plain=t=>t.replace(/\[\w+\|([^\]]+)\]/g,'$1');
 const swap=on=>{VA.hidden=VB.hidden=on;PA.hidden=PB.hidden=!on};
 /* דיוקן: מחליף את שני הקולות שלצד הטקסט, והטקסט נשאר במקומו */
 const lk=(r,t)=>`<a href="https://www.sefaria.org/${r}" target="_blank" rel="noopener">${t}</a>`;
-const person=(k,at)=>{const m=PEOPLE[k];if(at==null){const j=DAYS[cur].parts.findIndex(p=>p.t.includes(`[${k}|`));if(j>=0)at=j}
+const person=(k,at)=>{const m=PEOPLE[k];if(step<2)goStep(2);if(at==null){const j=DAYS[cur].parts.findIndex(p=>p.t.includes(`[${k}|`));if(j>=0)at=j}
 if(at!=null)pick(+at);swap(true);
 PA.innerHTML=`<h3>${m.n}</h3><div class="era">${['מקרא','תנאים, משנה','אמוראים, תלמוד'].map((e,i)=>`<span class="${i==m.era?'on':''}">${e}</span>`).join('')}</div><p class="by">${m.when}</p><p>${m.life}</p><p class="by">לפי ${lk(m.ref,m.src)}. מסורת, לא ביוגרפיה.</p>`;
 PB.innerHTML=`<p class="say">"${m.say}"</p><p class="by">${m.gl?m.gl+'<br>':''}${lk(m.sref,m.ssrc)}</p>${m.rel.length?`<div class="rel">${m.rel.map(([j,t])=>`<button data-p="${j}">${PEOPLE[j].n}<small>${t}</small></button>`).join('')}</div>`:''}<button class="back">חזרה לביאור</button>`;
-document.querySelectorAll('#who button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p==k));fit();
+document.querySelectorAll('#who button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p==k));step=3;steps();fit();
 if(innerWidth<=900)PA.scrollIntoView({block:'center'})};
 const closeP=()=>{swap(false);document.querySelectorAll('#who button').forEach(b=>b.setAttribute('aria-pressed',false))};
 const pick=i=>{closeP();const p=DAYS[cur].parts[i];[...$('txt').querySelectorAll(':scope>button')].forEach((b,j)=>b.setAttribute('aria-pressed',j==i));$('va').innerHTML=p.b;$('vb').innerHTML=p.c;place()};
 /* בנייד הקולות נפתחים מתחת למשפט שנבחר, ובמחשב משני צדי העמוד */
-const place=()=>{const b=$('txt').querySelector(':scope>[aria-pressed=true]');if(innerWidth<=900&&b)b.after(VA,VB,PA,PB);else $('daf').append(VA,VB,PA,PB)};
+const place=()=>{const b=$('txt').querySelector(':scope>[aria-pressed=true],:scope>.one');if(innerWidth<=900&&b)b.after(VA,VB,PA,PB);else $('daf').append(VA,VB,PA,PB)};
 
 /* מקטין את הגמרא עד שהעמוד נכנס לחלון */
-const fit=()=>{const len=DAYS[cur].parts.reduce((n,p)=>n+plain(p.t).length,0);let f=innerWidth>900?Math.min(1.55,Math.max(1,Math.sqrt(300/len))):1;const r=document.documentElement;r.style.setProperty('--f',f);if(innerWidth<=900||jour||gap)return;while(f>.76&&r.scrollHeight>innerHeight+1){f-=.04;r.style.setProperty('--f',f)}};
+const fit=()=>{const len=step==0?170:step==1?META[DAYS[cur].date].m.t.length+60:DAYS[cur].parts.reduce((n,p)=>n+plain(p.t).length,0);let f=innerWidth>900?Math.min(1.55,Math.max(1,Math.sqrt(300/len))):1;const r=document.documentElement;r.style.setProperty('--f',f);if(innerWidth<=900||jour||gap||mon)return;while(f>.76&&r.scrollHeight>innerHeight){f-=.04;r.style.setProperty('--f',f)}};
 
 const status=()=>{if(gap)return gstat();const n=notes[DAYS[cur].date];$('st').textContent=!n?.t?'מה שכותבים כאן נשמר ביומן.':n.dirty?(cloud===undefined?'נשמר בדפדפן. מתחבר לענן.':cloud?'שומר בענן.':'נשמר בדפדפן הזה בלבד.'):'נשמר בענן.'};
 
@@ -195,8 +274,8 @@ $('gf').innerHTML=g.fills.map(f=>`<article><h3>${f.h}</h3><q>${f.q}</q><p class=
 $('gfin').innerHTML=`<div><h3>מה משותף</h3><p>${g.end}</p></div><div><h3>מבט מהעיר</h3><p>${g.city}</p></div><div><h3>לקחת ליום</h3><p><mark>${g.take}</mark></p></div>`;
 $('ft').innerHTML=`<b>המקור:</b> ${lk(g.ref,g.src)}, ו${lk(g.mref,g.msrc)}, בספריא (נוסח תורת אמת, CC BY-NC). שלוש נקודות מסמנות דילוג. המדרש מביא גם דעה על חוה הראשונה. הכותרות, ההסברים והמבט מהעיר הם <b>פרשנות של בינה</b>.`;gview();
 $('days').querySelector('[aria-current=true]')?.scrollIntoView({block:'nearest',inline:'center'})};
-const goGap=h=>{jour=false;gap=GAPS.find(g=>g.hash==h);cur=DAYS.findIndex(d=>d.date==gap.after);history.replaceState(null,'','#'+h);show();scrollTo(0,0)};
-const show=()=>{$('gap').hidden=jour||!gap;$('daf').hidden=jour||!!gap;$('jour').hidden=!jour;$('jr').setAttribute('aria-pressed',jour);$('jr').lastElementChild.textContent=jour?'חזרה לדף':'היומן';nav();
+const goGap=h=>{jour=mon=false;gap=GAPS.find(g=>g.hash==h);cur=DAYS.findIndex(d=>d.date==gap.after);history.replaceState(null,'','#'+h);show();scrollTo(0,0)};
+const show=()=>{$('mon').hidden=!mon;$('gap').hidden=mon||jour||!gap;$('daf').hidden=mon||jour||!!gap;$('jour').hidden=!jour;$('jr').setAttribute('aria-pressed',jour);$('jr').lastElementChild.textContent=jour?'חזרה לדף':'היומן';nav();if(mon)return month();
 if(!jour&&gap){showGap();return fit()}
 if(jour){const all=DAYS.flatMap(d=>[d,...GAPS.filter(g=>g.after==d.date).map(g=>({date:g.id,daf:g.src,q:g.a+'... '+g.ask,take:g.take,g}))]),w=all.filter(d=>has(d.date));
 $('jh').textContent=w.length?(w.length==1?'תשובה אחת כבר ביומן':`${w.length} תשובות כבר ביומן`):'היומן מחכה לתשובה הראשונה';
@@ -204,20 +283,24 @@ $('jl').replaceChildren(...(w.length?w:[DAYS[cur]]).map(d=>{const a=document.cre
 b.textContent=d.g?d.daf:`${d.daf}, ${dm(d.date)}`;b.onclick=()=>d.g?goGap(d.g.hash):go(DAYS.indexOf(d));q.className='by';q.textContent=d.q;p.textContent=has(d.date)?notes[d.date].t:d.take;x.append(q,p);a.append(b,x);return a}));
 $('ft').textContent='היומן אישי: רק מה שכתבת, לפי סדר הימים.'}
 else{const d=DAYS[cur];$('h').textContent=d.h;$('ctx').textContent=d.ctx;
-$('daf').append(VA,VB,PA,PB);$('who').innerHTML='מי מדבר כאן: '+WHO[d.date].map(k=>`<button data-p="${k}" aria-pressed="false">${PEOPLE[k].n}</button>`).join('');$('txt').innerHTML=d.parts.map((p,i)=>`${p.gap?'... ':''}<button type="button" data-i="${i}">${p.t.replace(/\[(\w+)\|([^\]]+)\]/g,'<span class="who" data-p="$1">$2</span>')}</button>`).join(' ');pick(d.start);
+$('who').innerHTML='מי מדבר כאן: '+WHO[d.date].map(k=>`<button data-p="${k}" aria-pressed="false">${PEOPLE[k].n}</button>`).join('');body();
 $('vq').textContent=d.q;$('tk').textContent=d.take;$('note').value=notes[d.date]?.t||'';status();
-$('ft').innerHTML=`<b>המקור:</b> תלמוד בבלי, <a href="https://www.sefaria.org/${d.ref}" target="_blank" rel="noopener">${d.daf} בספריא</a>, נוסח ויקיטקסט (CC BY-SA). שלוש נקודות מסמנות דילוג. הכותרת, הביאור, הדיוקנאות, המבט מהעיר והשאלה הם <b>פרשנות של בינה</b>, ולא פסק הלכה.`;
+$('ft').innerHTML=`<b>המקור:</b> תלמוד בבלי, <a href="https://www.sefaria.org/${d.ref}" target="_blank" rel="noopener">${d.daf} בספריא</a>, נוסח ויקיטקסט (CC BY-SA). שלוש נקודות מסמנות דילוג. הבחירה, הכותרת, ההקשר, הביאור, הדיוקנאות, המבט מהעיר והשאלה הם <b>פרשנות של בינה</b>, ולא פסק הלכה.`;
 $('days').querySelector('[aria-current=true]')?.scrollIntoView({block:'nearest',inline:'center'})}
 fit()};
-const go=i=>{jour=false;gap=null;cur=Math.min(DAYS.length-1,Math.max(0,i));history.replaceState(null,'','#d-'+DAYS[cur].date);show();scrollTo(0,0)};
+const go=i=>{jour=mon=false;gap=null;step=0;cur=Math.min(DAYS.length-1,Math.max(0,i));history.replaceState(null,'','#d-'+DAYS[cur].date);show();scrollTo(0,0)};
 
 $('days').addEventListener('click',e=>{const b=e.target.closest('button');if(b)b.dataset.g?goGap(b.dataset.g):go(+b.dataset.i)});
-$('prev').onclick=()=>go(jour||gap?cur:cur-1);$('next').onclick=()=>go(jour?cur:cur+1);
-$('jr').onclick=()=>{if(jour)return gap?goGap(gap.hash):go(cur);jour=true;history.replaceState(null,'','#journal');show();scrollTo(0,0)};
+$('prev').onclick=()=>go(mon||jour||gap?cur:cur-1);$('next').onclick=()=>go(mon||jour?cur:cur+1);
+$('jr').onclick=()=>{if(jour)return gap?goGap(gap.hash):go(cur);jour=true;mon=false;history.replaceState(null,'','#journal');show();scrollTo(0,0)};
+$('mo').onclick=()=>{if(mon)return gap?goGap(gap.hash):go(cur);mon=true;jour=false;history.replaceState(null,'','#month');show();scrollTo(0,0)};
+$('mon').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.k){key=b.dataset.k;return month()}go(+b.dataset.i);if(b.dataset.w)person(b.dataset.w)});
+$('steps').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.id!='dn')return goStep(+b.dataset.s);
+const k=DK(DAYS[cur].date);notes[k]={t:has(k)?'':'1',at:Date.now(),dirty:true};keep();nav();steps();$('dn').focus();status();clearTimeout(timer);timer=setTimeout(push,300)});
 $('daf').addEventListener('click',e=>{const w=e.target.closest('[data-p]');if(w)return person(w.dataset.p,w.closest('#txt>button')?.dataset.i);
-if(e.target.closest('.back')){closeP();fit();if(innerWidth<=900)VA.scrollIntoView({block:'center'});return}
-const b=e.target.closest('#txt>button');if(b){pick(+b.dataset.i);fit()}});
-addEventListener('keydown',e=>{if(e.target.matches('textarea')||jour||gap)return;if(e.key=='ArrowLeft'&&cur<DAYS.length-1)go(cur+1);if(e.key=='ArrowRight'&&cur>0)go(cur-1)});
+if(e.target.closest('.back')){step=2;steps();closeP();fit();if(innerWidth<=900)VA.scrollIntoView({block:'center'});return}
+const b=e.target.closest('#txt>button');if(b){if(step==3){step=2;steps()}pick(+b.dataset.i);fit()}});
+addEventListener('keydown',e=>{if(e.target.matches('textarea')||jour||gap||mon)return;if(e.key=='ArrowLeft'&&cur<DAYS.length-1)go(cur+1);if(e.key=='ArrowRight'&&cur>0)go(cur-1)});
 
 /* שמירה: קודם בדפדפן, ואחריו בענן. מסמך אחד לכל יום, פרטי לכותבת */
 let cloud,col,timer,busy=false,ready=false;
@@ -232,10 +315,10 @@ const connect=async()=>{try{const[db,user]=await Promise.all([self.claude?.use('
 if(!db||!id){cloud=null;return status()}
 cloud=db;col='data/users/'+id;
 db.collection(col).onSnapshot(s=>{let ch=false;for(const d of s.docs){const v=d.data();if(!v||typeof v.text!='string')continue;const n=notes[d.id];if(n?.dirty||(n&&n.at>=v.at))continue;notes[d.id]={t:v.text,at:v.at,dirty:false};ch=true}
-if(ch){keep();if(jour||(gap&&document.activeElement!=$('gnote')&&!gopen))show();else{nav();if(gap&&notes[gap.id]&&!notes[gap.id].dirty)$('gnote').value=notes[gap.id].t;const n=notes[DAYS[cur].date];if(n&&!n.dirty&&$('note').value!=n.t)$('note').value=n.t}}
-if(!s.metadata?.fromCache){ready=true;push()}status()},()=>{cloud=null;status()})}catch{cloud=null;status()}};
+if(ch){keep();if(mon||jour||(gap&&document.activeElement!=$('gnote')&&!gopen))show();else{nav();steps();if(gap&&notes[gap.id]&&!notes[gap.id].dirty)$('gnote').value=notes[gap.id].t;const n=notes[DAYS[cur].date];if(n&&!n.dirty&&$('note').value!=n.t)$('note').value=n.t}}
+if(!s.metadata?.fromCache){ready=true;push()}status()},()=>{cloud=null;status();setTimeout(connect,20000)})}catch{cloud=null;status()}};
 
-addEventListener('hashchange',()=>{const i=DAYS.findIndex(d=>'#d-'+d.date==location.hash);const g=GAPS.find(g=>'#'+g.hash==location.hash);if(g)goGap(g.hash);else if(i>=0)go(i);else if(location.hash=='#journal'&&!jour)$('jr').click()});
+addEventListener('hashchange',()=>{const i=DAYS.findIndex(d=>'#d-'+d.date==location.hash);const g=GAPS.find(g=>'#'+g.hash==location.hash);if(g)goGap(g.hash);else if(i>=0)go(i);else if(location.hash=='#journal'&&!jour)$('jr').click();else if(location.hash=='#month'&&!mon)$('mo').click()});
 addEventListener('resize',()=>{place();fit()});document.fonts?.ready.then(fit);
 show();connect();
 }
