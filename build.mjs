@@ -22,6 +22,9 @@ swap('</head>', `<link rel="stylesheet" href="extra.css">
 <script>addEventListener('load',()=>navigator.serviceWorker?.register('sw.js').catch(()=>{}))</script>
 </head>`);
 swap('<div class="tools">', '<div class="tools"><ai-menu></ai-menu>');
+// דקדוק הממשק: רק היום הנוכחי נושא aria-current, ולא "false" על כל השאר
+swap('aria-current="${on&&!gap&&a+j==cur}"', '${on&&!gap&&a+j==cur?\'aria-current="true"\':\'\'}');
+swap('aria-current="${on&&g==gap}"', '${on&&g==gap?\'aria-current="true"\':\'\'}');
 swap('<footer id="ft">', `<footer id="ft" data-v="${v}">`);
 swap('</body>', '<script async src="https://appofapp-gh.vercel.app/ai-menu.js"></script>\n</body>');
 writeFileSync('dist/index.html', h);
